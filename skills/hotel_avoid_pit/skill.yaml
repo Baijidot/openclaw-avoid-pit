@@ -1,0 +1,43 @@
+# hotel-avoid-pit skill manifest
+# 此文件是 skill 的唯一注册信息来源。安装时只需将此文件夹交给 OpenClaw，
+# 告诉它 "安装这个 skill"，install_skill 工具会自动读取此文件完成注册。
+
+name: hotel-avoid-pit
+version: 1.0.0
+description: 酒店住宿避坑反向筛选助手——帮用户避开预订后涨价、图片与实际不符、卫生差、退改困难的酒店，聚焦美团酒店核心业务场景
+icon: 🏨
+priority: 4
+
+# ── Tool 函数注册 ──
+tools:
+  - name: query_hotels_db
+    module: skills.hotel_avoid_pit.main
+    function: query_hotels_db
+    description: 查询酒店数据库（按位置/价格/类型筛选）
+
+  - name: query_hotel_avoid_pit
+    module: skills.hotel_avoid_pit.main
+    function: query_hotel_avoid_pit
+    description: 一站式酒店避坑查询（查询+风险评分+过滤+格式化）
+
+  - name: format_hotel_output
+    module: skills.hotel_avoid_pit.main
+    function: format_hotel_output
+    description: 将酒店避坑结果格式化为 Markdown 输出
+
+  - name: batch_calculate_hotel_risks
+    module: skills.hotel_avoid_pit.main
+    function: batch_calculate_hotel_risks
+    description: 批量计算酒店风险评分
+
+# ── 跨 skill 共享工具 ──
+shared_tools:
+  - calculate_risk_score
+
+# ── 子 agent 调度 ──
+subagents:
+  - travel-avoid-pit   # 酒店结果出来后并行触发出行路线规划
+
+# ── 环境变量 ──
+env:
+  DB_PATH: "/home/tenbox/Desktop/openclaw-avoid-pit/data/local_life.db"

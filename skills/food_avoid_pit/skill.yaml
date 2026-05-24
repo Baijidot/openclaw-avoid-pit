@@ -1,0 +1,37 @@
+# food-avoid-pit skill manifest
+# 此文件是 skill 的唯一注册信息来源。安装时只需将此文件夹交给 OpenClaw，
+# 告诉它 "安装这个 skill"，install_skill 工具会自动读取此文件完成注册。
+
+name: food-avoid-pit
+version: 2.0.0
+description: 餐饮避坑反向筛选助手——聚焦美团外卖/到店核心场景，通过风险评分模型帮用户排除有食品安全红线、高差评率、隐性消费等坑点的餐饮门店
+icon: 🍲
+priority: 1
+
+# ── Tool 函数注册 ──
+# 这些函数会被注册到 Gateway，LLM 可直接调用
+tools:
+  - name: query_merchants_db
+    module: skills.food_avoid_pit.main
+    function: query_merchants_db
+    description: 查询符合条件的餐饮商户（按位置/价格/品类筛选 SQLite 数据库）
+
+  - name: batch_calculate_risks
+    module: skills.food_avoid_pit.main
+    function: batch_calculate_risks
+    description: 批量计算商户风险评分，遍历候选列表逐一调用 calculate_risk_score
+
+# ── 跨 skill 共享工具（注册在 risk_calculator） ──
+shared_tools:
+  - calculate_risk_score
+  - predict_risk_trend
+  - batch_predict_trends
+
+# ── 子 agent 调度 ──
+subagents:
+  - travel-avoid-pit   # 餐饮结果出来后并行触发出行路线规划
+  - entertainment-avoid-pit  # 并行触发周边娱乐推荐
+
+# ── 环境变量 ──
+env:
+  DB_PATH: "/home/tenbox/Desktop/openclaw-avoid-pit/data/local_life.db"

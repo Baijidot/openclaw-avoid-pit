@@ -1,0 +1,89 @@
+# travel-avoid-pit skill manifest
+# 此文件是 skill 的唯一注册信息来源。安装时只需将此文件夹交给 OpenClaw，
+# 告诉它 "安装这个 skill"，install_skill 工具会自动读取此文件完成注册。
+
+name: travel-avoid-pit
+version: 3.1.0
+description: 出行避坑反向规划助手——聚焦美团打车/周边游核心场景，市内避坑+跨城省钱+多城市行程一站式规划
+icon: 🚗
+priority: 2
+
+# ── Tool 函数注册 ──
+tools:
+  - name: resolve_address
+    module: skills.travel_avoid_pit.main
+    function: resolve_address
+    description: 将地址文本解析为经纬度坐标
+
+  - name: get_driving_route
+    module: skills.travel_avoid_pit.amap_tools
+    function: get_driving_route
+    description: 获取驾车路线规划（无 API Key 时自动降级为 Mock 数据）
+
+  - name: get_traffic_status
+    module: skills.travel_avoid_pit.amap_tools
+    function: get_traffic_status
+    description: 获取实时路况（无 API Key 时自动降级为 Mock 数据）
+
+  - name: filter_safe_routes
+    module: skills.travel_avoid_pit.amap_tools
+    function: filter_safe_routes
+    description: 过滤高风险市内路线（排除拥堵>80%、施工封闭、黑车高频、溢价>20%）
+
+  - name: query_travel_routes
+    module: skills.travel_avoid_pit.main
+    function: query_travel_routes
+    description: 一站式市内出行查询（解析地址+获取路线+路况+过滤）
+
+  - name: format_travel_output
+    module: skills.travel_avoid_pit.main
+    function: format_travel_output
+    description: 格式化市内出行方案为 Markdown 输出
+
+  - name: query_intercity_routes
+    module: skills.travel_avoid_pit.amap_tools
+    function: query_intercity_routes
+    description: 查询跨城大交通方案（高铁/飞机/大巴/组合换乘）
+
+  - name: filter_economy_routes
+    module: skills.travel_avoid_pit.amap_tools
+    function: filter_economy_routes
+    description: 按性价比+舒适度+避坑筛选最实惠跨城方案
+
+  - name: query_intercity_travel
+    module: skills.travel_avoid_pit.main
+    function: query_intercity_travel
+    description: 一站式跨城出行查询（查询+筛选+排除）
+
+  - name: format_intercity_output
+    module: skills.travel_avoid_pit.main
+    function: format_intercity_output
+    description: 格式化跨城大交通方案为 Markdown 输出
+
+  - name: optimize_city_order
+    module: skills.travel_avoid_pit.amap_tools
+    function: optimize_city_order
+    description: 优化多城市访问顺序（暴力搜索≤8城，贪心>8城）
+
+  - name: plan_multi_city_itinerary
+    module: skills.travel_avoid_pit.amap_tools
+    function: plan_multi_city_itinerary
+    description: 一站式多城市行程规划（优化路线+选交通+排日期+算费用）
+
+  - name: plan_trip
+    module: skills.travel_avoid_pit.main
+    function: plan_trip
+    description: 多城市行程规划入口函数（封装 plan_multi_city_itinerary）
+
+  - name: format_trip_output
+    module: skills.travel_avoid_pit.main
+    function: format_trip_output
+    description: 格式化多城市行程为 Markdown 输出（逐日行程+费用明细）
+
+# ── 跨 skill 共享工具 ──
+shared_tools:
+  - predict_risk_trend
+
+# ── 环境变量 ──
+env:
+  AMAP_API_KEY: "5aa5257bb1b700175bc60b74bffa2137"

@@ -1,0 +1,40 @@
+# restaurant-booking skill manifest
+name: restaurant-booking
+version: 1.0.0
+description: 餐厅订座助手——模拟预约流程，支持选餐厅、选时间/人数、返回预约确认码。全部使用 mock 数据，不接入真实商家 API。
+icon: 📅
+priority: 5
+
+tools:
+  - name: search_bookable_restaurants
+    module: skills.restaurant_booking.main
+    function: search_bookable_restaurants
+    description: 搜索可订座的餐厅（按位置/品类/人均筛选）
+
+  - name: check_availability
+    module: skills.restaurant_booking.main
+    function: check_availability
+    description: 查询指定餐厅的可用时段和桌位
+
+  - name: create_booking
+    module: skills.restaurant_booking.main
+    function: create_booking
+    description: 创建订座预约，返回确认码
+
+  - name: cancel_booking
+    module: skills.restaurant_booking.main
+    function: cancel_booking
+    description: 取消已有预约
+
+  - name: list_user_bookings
+    module: skills.restaurant_booking.main
+    function: list_user_bookings
+    description: 列出用户当前所有有效预约
+
+  - name: book_by_name
+    module: skills.restaurant_booking.main
+    function: book_by_name
+    description: 通过餐厅名称直接订座——桥接避坑筛选结果到订座流程
+
+env:
+  DB_PATH: "/home/tenbox/Desktop/openclaw-avoid-pit/data/local_life.db"

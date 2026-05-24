@@ -1,0 +1,35 @@
+# entertainment-avoid-pit skill manifest
+# 此文件是 skill 的唯一注册信息来源。安装时只需将此文件夹交给 OpenClaw，
+# 告诉它 "安装这个 skill"，install_skill 工具会自动读取此文件完成注册。
+
+name: entertainment-avoid-pit
+version: 1.1.0
+description: 娱乐避坑反向推荐助手——聚焦美团休闲娱乐核心场景，通过 Memory 机制读取用户历史黑名单，帮用户避开盗版剧本、DM差评高、隐性消费的娱乐门店
+icon: 🎮
+priority: 3
+
+# ── Tool 函数注册 ──
+tools:
+  - name: query_entertainment_db
+    module: skills.entertainment_avoid_pit.main
+    function: query_entertainment_db
+    description: 查询符合条件的娱乐场所（按位置/价格/类型筛选，支持黑名单过滤）
+
+  - name: format_entertainment_output
+    module: skills.entertainment_avoid_pit.main
+    function: format_entertainment_output
+    description: 将娱乐避坑结果格式化为 Markdown 输出
+
+  - name: batch_calculate_entertainment_risks
+    module: skills.entertainment_avoid_pit.main
+    function: batch_calculate_entertainment_risks
+    description: 批量计算娱乐场所风险评分
+
+# ── 跨 skill 共享工具 ──
+shared_tools:
+  - calculate_risk_score
+  - predict_risk_trend
+
+# ── 环境变量 ──
+env:
+  DB_PATH: "/home/tenbox/Desktop/openclaw-avoid-pit/data/local_life.db"

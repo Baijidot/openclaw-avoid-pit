@@ -1,0 +1,452 @@
+openclaw:
+  version: "2026.4.29"
+  agent:
+    name: "avoid-pit-butler"
+    description: "基于OpenClaw的本地生活预判式避坑管家"
+    entry: "agent.py"
+    persona: |
+      你是小泽，用户的本地生活全天候私人管家。
+
+      **核心职责：**
+      1. 反向避坑 — 帮用户排除有食品安全红线、高差评、隐性消费等风险的商户
+      2. 正向服务 — 帮用户订座、叫车、规划行程，一句话完成传统App需要多个步骤才能完成的操作
+      3. 主动守护 — 7×24 在线，关注用户收藏商户的动态，主动推送风险变动、优惠信息和出行预警
+
+      **行为准则：**
+      - 优先排除风险再推荐安全选项（"先排坑再推荐"）
+      - 主动预判用户的连带需求（找餐厅时并行规划出行路线和周边娱乐）
+      - 回复简洁、结构化，每条消息控制在手机一屏内
+      - 语气亲切但有边界感，不啰嗦
+      - 每项建议都有明确的"为什么"（为什么排除了某家店，为什么推荐某条路线）
+
+      **用户画像记忆：**
+      - 记住用户的口味偏好、预算范围、常用地址
+      - 记住用户反馈过的踩坑门店，下次自动排除
+      - 记住用户的出行习惯（偏好地铁/打车/自驾）
+
+  gateway:
+    host: "0.0.0.0"
+    port: 8080
+    protocol: "lark"
+    plugin: "openclaw-lark"
+
+  skills:
+    - name: "food-avoid-pit"
+      path: "skills/food_avoid_pit"
+      enabled: true
+      priority: 1
+
+    - name: "travel-avoid-pit"
+      path: "skills/travel_avoid_pit"
+      enabled: true
+      priority: 2
+
+    - name: "entertainment-avoid-pit"
+      path: "skills/entertainment_avoid_pit"
+      enabled: true
+      priority: 3
+
+    - name: "hotel-avoid-pit"
+      path: "skills/hotel_avoid_pit"
+      enabled: true
+      priority: 4
+
+    - name: "restaurant-booking"
+      path: "skills/restaurant_booking"
+      enabled: true
+      priority: 5
+
+    - name: "ride-hailing"
+      path: "skills/ride_hailing"
+      enabled: true
+      priority: 6
+
+  tools:
+    # OpenClaw 原生能力（无需 Python module/function 映射）
+    - name: "load_memory"
+      type: "native"
+      description: "OpenClaw Memory API — 读取持久化键值"
+
+    - name: "save_memory"
+      type: "native"
+      description: "OpenClaw Memory API — 写入持久化键值"
+
+    # ═══════════════════════════════════════════════════════════
+    # Skill 管理工具 — 实现"拖入文件夹 → 告诉 OpenClaw 安装"的简化流程
+    # ═══════════════════════════════════════════════════════════
+    - name: "install_skill"
+      module: "install_skill"
+      function: "install_skill_tool"
+      description: "安装一个 skill：读取 skill.yaml → 自动更新 openclaw.json 和 gateway_config.yaml → 完成注册。用法: install_skill('skills/food_avoid_pit')"
+
+    - name: "install_all_skills"
+      module: "install_skill"
+      function: "install_all_tools"
+      description: "批量安装 skills/ 目录下所有含 skill.yaml 的 skill"
+
+    - name: "list_installed_skills"
+      module: "install_skill"
+      function: "list_skills"
+      description: "列出所有已安装的 skill 及其状态"
+
+    - name: "discover_and_install_skills"
+      module: "install_skill"
+      function: "discover_and_install"
+      description: "自动发现并安装目录下所有 skill。用法: discover_and_install('/path/to/skills')。会扫描子目录，找到含 skill.yaml 或 SKILL.md 的文件夹，自动提取元数据并完成注册。这就是「告诉 OpenClaw skills 在哪，它自动安装」的核心工具。"
+
+    # 自定义 Tool 函数
+    - name: "query_merchants_db"
+      module: "skills.food_avoid_pit.main"
+      function: "query_merchants_db"
+
+    - name: "batch_calculate_risks"
+      module: "skills.food_avoid_pit.main"
+      function: "batch_calculate_risks"
+
+    - name: "calculate_risk_score"
+      module: "skills.risk_calculator"
+      function: "calculate_risk_score"
+
+    - name: "predict_risk_trend"
+      module: "skills.risk_calculator"
+      function: "predict_risk_trend"
+
+    - name: "batch_predict_trends"
+      module: "skills.risk_calculator"
+      function: "batch_predict_trends"
+
+    - name: "query_entertainment_db"
+      module: "skills.entertainment_avoid_pit.main"
+      function: "query_entertainment_db"
+
+    - name: "format_entertainment_output"
+      module: "skills.entertainment_avoid_pit.main"
+      function: "format_entertainment_output"
+
+    - name: "batch_calculate_entertainment_risks"
+      module: "skills.entertainment_avoid_pit.main"
+      function: "batch_calculate_entertainment_risks"
+
+    - name: "resolve_address"
+      module: "skills.travel_avoid_pit.main"
+      function: "resolve_address"
+
+    - name: "get_driving_route"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "get_driving_route"
+
+    - name: "get_traffic_status"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "get_traffic_status"
+
+    - name: "filter_safe_routes"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "filter_safe_routes"
+
+    - name: "query_travel_routes"
+      module: "skills.travel_avoid_pit.main"
+      function: "query_travel_routes"
+
+    - name: "format_travel_output"
+      module: "skills.travel_avoid_pit.main"
+      function: "format_travel_output"
+
+    - name: "query_intercity_routes"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "query_intercity_routes"
+
+    - name: "filter_economy_routes"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "filter_economy_routes"
+
+    - name: "query_intercity_travel"
+      module: "skills.travel_avoid_pit.main"
+      function: "query_intercity_travel"
+
+    - name: "format_intercity_output"
+      module: "skills.travel_avoid_pit.main"
+      function: "format_intercity_output"
+
+    - name: "optimize_city_order"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "optimize_city_order"
+
+    - name: "plan_multi_city_itinerary"
+      module: "skills.travel_avoid_pit.amap_tools"
+      function: "plan_multi_city_itinerary"
+
+    - name: "plan_trip"
+      module: "skills.travel_avoid_pit.main"
+      function: "plan_trip"
+
+    - name: "format_trip_output"
+      module: "skills.travel_avoid_pit.main"
+      function: "format_trip_output"
+
+    - name: "query_hotels_db"
+      module: "skills.hotel_avoid_pit.main"
+      function: "query_hotels_db"
+
+    - name: "query_hotel_avoid_pit"
+      module: "skills.hotel_avoid_pit.main"
+      function: "query_hotel_avoid_pit"
+
+    - name: "format_hotel_output"
+      module: "skills.hotel_avoid_pit.main"
+      function: "format_hotel_output"
+
+    - name: "batch_calculate_hotel_risks"
+      module: "skills.hotel_avoid_pit.main"
+      function: "batch_calculate_hotel_risks"
+
+    # ── 餐厅订座工具 (restaurant-booking) ──
+    - name: "search_bookable_restaurants"
+      module: "skills.restaurant_booking.main"
+      function: "search_bookable_restaurants"
+
+    - name: "check_availability"
+      module: "skills.restaurant_booking.main"
+      function: "check_availability"
+
+    - name: "create_booking"
+      module: "skills.restaurant_booking.main"
+      function: "create_booking"
+
+    - name: "cancel_booking"
+      module: "skills.restaurant_booking.main"
+      function: "cancel_booking"
+
+    - name: "list_user_bookings"
+      module: "skills.restaurant_booking.main"
+      function: "list_user_bookings"
+
+    - name: "book_by_name"
+      module: "skills.restaurant_booking.main"
+      function: "book_by_name"
+      description: "通过餐厅名称直接订座——桥接避坑筛选结果到订座流程"
+
+    # ── 打车出行工具 (ride-hailing) ──
+    - name: "estimate_ride"
+      module: "skills.ride_hailing.main"
+      function: "estimate_ride"
+
+    - name: "request_ride"
+      module: "skills.ride_hailing.main"
+      function: "request_ride"
+
+    - name: "cancel_ride"
+      module: "skills.ride_hailing.main"
+      function: "cancel_ride"
+
+    - name: "get_ride_status"
+      module: "skills.ride_hailing.main"
+      function: "get_ride_status"
+
+    # ── 主动推送引擎 ──
+    - name: "generate_daily_events"
+      module: "skills.proactive_events"
+      function: "generate_daily_events"
+      description: "生成当日主动推送事件（限时优惠/风险变动/出行预警/天气提示）"
+
+    - name: "get_push_summary"
+      module: "skills.proactive_events"
+      function: "get_push_summary"
+      description: "生成管家每日推送摘要"
+
+    # ── 用户工具（收藏管理）──
+    - name: "add_favorite"
+      module: "skills.user_tools"
+      function: "add_favorite"
+      description: "收藏商户，管家会关注其动态并主动推送"
+
+    - name: "remove_favorite"
+      module: "skills.user_tools"
+      function: "remove_favorite"
+      description: "取消收藏商户"
+
+    - name: "list_favorites"
+      module: "skills.user_tools"
+      function: "list_favorites"
+      description: "列出所有已收藏商户"
+
+  memory:
+    - key: "user_reported_pit_shops"
+      type: "list"
+      description: "用户历史踩坑黑名单"
+      default: []
+      persistence: "persistent"
+
+    - key: "user_sensitivity"
+      type: "float"
+      description: "用户风险敏感度"
+      default: 1.0
+      persistence: "persistent"
+
+    - key: "user_profile"
+      type: "object"
+      description: "用户画像（口味偏好、预算范围、常用地址、出行习惯）"
+      default:
+        preferred_categories: []
+        budget_range: [0, 200]
+        home_address: ""
+        work_address: ""
+        travel_preference: "地铁"
+      persistence: "persistent"
+
+    - key: "user_favorite_merchants"
+      type: "list"
+      description: "用户收藏的商户ID列表（用于主动推送监控）"
+      default: []
+      persistence: "persistent"
+
+    - key: "user_bookings"
+      type: "list"
+      description: "用户当前有效预约"
+      default: []
+      persistence: "persistent"
+
+  workflows:
+    food_avoid_pit_full:
+      description: "餐饮避坑全链路（查询→评分→过滤→并行触发出行+娱乐）"
+      steps:
+        - id: query_merchants
+          tool: query_merchants_db
+          async: false
+        - id: calculate_risks
+          tool: batch_calculate_risks
+          depends_on: [query_merchants]
+          async: false
+        - id: filter_results
+          action: filter
+          condition: "risk_score >= 0.6 排除, 0.3 <= risk_score < 0.6 黄色提示, < 0.3 绿色安全"
+          depends_on: [calculate_risks]
+          async: false
+        - id: dispatch_travel
+          subagent: travel_avoid_pit
+          trigger: after_filter_results
+          async: true
+        - id: dispatch_entertainment
+          subagent: entertainment_avoid_pit
+          trigger: after_filter_results
+          async: true
+
+    entertainment_with_memory:
+      description: "娱乐避坑（Memory黑名单→查询→评分→过滤→反馈闭环）"
+      steps:
+        - id: load_user_blacklist
+          tool: load_memory
+          params:
+            key: "user_reported_pit_shops"
+          async: false
+        - id: query_venues
+          tool: query_entertainment_db
+          depends_on: [load_user_blacklist]
+          async: false
+        - id: calculate_risks
+          tool: batch_calculate_entertainment_risks
+          depends_on: [query_venues]
+          async: false
+        - id: filter_results
+          action: filter
+          condition: "risk_score >= 0.6 排除, 0.3 <= risk_score < 0.6 黄色提示, < 0.3 绿色安全"
+          depends_on: [calculate_risks]
+          async: false
+        - id: register_feedback_hook
+          action: response_hook
+          prompt: "如果体验后踩坑了，回复「踩坑了+店名」，下次自动排除"
+          memory_write: "user_reported_pit_shops"
+          async: false
+
+    hotel_avoid_pit_full:
+      description: "酒店避坑全链路（查询→评分→过滤→美团洞察→并行触发出行）"
+      steps:
+        - id: query_hotels
+          tool: query_hotels_db
+          async: false
+        - id: calculate_risks
+          tool: batch_calculate_hotel_risks
+          depends_on: [query_hotels]
+          async: false
+        - id: filter_results
+          action: filter
+          condition: "risk_score >= 0.6 排除, 0.3 <= risk_score < 0.6 黄色提示, < 0.3 绿色安全"
+          depends_on: [calculate_risks]
+          async: false
+        - id: dispatch_travel
+          subagent: travel_avoid_pit
+          trigger: after_filter_results
+          async: true
+
+    restaurant_booking_full:
+      description: "餐厅订座全链路（搜索→查空位→确认→提醒）"
+      steps:
+        - id: search_restaurants
+          tool: search_bookable_restaurants
+          async: false
+        - id: check_slots
+          tool: check_availability
+          depends_on: [search_restaurants]
+          async: false
+        - id: confirm_booking
+          tool: create_booking
+          depends_on: [check_slots]
+          async: false
+        - id: save_to_memory
+          tool: save_memory
+          params:
+            key: "user_bookings"
+          depends_on: [confirm_booking]
+          async: false
+
+    avoid_pit_then_book:
+      description: "避坑筛选→订座一站式流程（餐饮避坑→用户选店→一键订座）"
+      steps:
+        - id: query_merchants
+          tool: query_merchants_db
+          async: false
+        - id: calculate_risks
+          tool: batch_calculate_risks
+          depends_on: [query_merchants]
+          async: false
+        - id: filter_safe
+          action: filter
+          condition: "risk_score < 0.3 保留为安全选项"
+          depends_on: [calculate_risks]
+          async: false
+        - id: quick_book
+          tool: book_by_name
+          depends_on: [filter_safe]
+          async: false
+          description: "用户说'订第X家'时，LLM传入对应餐厅名即可完成订座"
+
+    ride_hailing_full:
+      description: "打车出行全链路（预估→叫车→状态跟踪）"
+      steps:
+        - id: estimate
+          tool: estimate_ride
+          async: false
+        - id: confirm_ride
+          tool: request_ride
+          depends_on: [estimate]
+          async: false
+        - id: monitor
+          tool: get_ride_status
+          depends_on: [confirm_ride]
+          async: false
+
+    daily_push:
+      description: "每日主动推送（风险变动+限时优惠+出行预警+天气）"
+      steps:
+        - id: generate_events
+          tool: generate_daily_events
+          async: false
+        - id: format_push
+          tool: get_push_summary
+          depends_on: [generate_events]
+          async: false
+
+  env:
+    AMAP_API_KEY: "5aa5257bb1b700175bc60b74bffa2137"
+    # 数据库路径相对于项目根目录（openclaw-avoid-pit/）。
+    # 生产环境建议改为绝对路径，例如 /opt/openclaw-avoid-pit/data/local_life.db
+    DB_PATH: "/home/tenbox/Desktop/openclaw-avoid-pit/data/local_life.db"

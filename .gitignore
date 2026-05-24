@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Virtual environment
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime artifacts
+.bookings_store.json
+.rides_store.json
+.favorites_store.json
+.memory_store.json
+
+# Backup files
+*.db.backup
+*_backup.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/
+
+# Submission zip
+*submission.zip

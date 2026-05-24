@@ -1,0 +1,30 @@
+# ride-hailing skill manifest
+name: ride-hailing
+version: 1.0.0
+description: 打车出行助手——模拟叫车流程，支持起终点输入、车型选择、预估价格+等待时间、模拟接单。全部使用 mock 数据，不接入真实打车 API。
+icon: 🚕
+priority: 6
+
+tools:
+  - name: estimate_ride
+    module: skills.ride_hailing.main
+    function: estimate_ride
+    description: 预估打车费用和等待时间
+
+  - name: request_ride
+    module: skills.ride_hailing.main
+    function: request_ride
+    description: 发起叫车请求，返回司机信息和预估到达时间
+
+  - name: cancel_ride
+    module: skills.ride_hailing.main
+    function: cancel_ride
+    description: 取消当前叫车
+
+  - name: get_ride_status
+    module: skills.ride_hailing.main
+    function: get_ride_status
+    description: 查询当前叫车状态
+
+env:
+  DB_PATH: "/home/tenbox/Desktop/openclaw-avoid-pit/data/local_life.db"

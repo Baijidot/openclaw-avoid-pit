@@ -1,0 +1,198 @@
+[
+  {
+    "merchant_name": "张记老火锅",
+    "punishment_date": "2023-03-15",
+    "illegal_fact": "使用超过保质期的火锅底料及调味品",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "鲜の道日本料理",
+    "punishment_date": "2024-06-20",
+    "illegal_fact": "采购并使用无中文标签的进口冷冻肉类，无法提供检验检疫证明",
+    "punishment_type": "普通",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "川人川菜馆",
+    "punishment_date": "2023-11-08",
+    "illegal_fact": "未取得食品经营许可证擅自从事餐饮服务活动",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "蜀味轩川菜火锅城",
+    "punishment_date": "2025-01-12",
+    "illegal_fact": "使用回收废弃油脂（地沟油）加工火锅底料",
+    "punishment_type": "红线",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "东北人家菜馆",
+    "punishment_date": "2024-09-03",
+    "illegal_fact": "在食品中添加可能危害人体健康的非食用物质",
+    "punishment_type": "红线",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "暗夜奇境密室逃脱",
+    "punishment_date": "2023-07-22",
+    "illegal_fact": "经营场所存在重大消防安全隐患，未取得消防验收擅自营业",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "丰茂烤串店",
+    "punishment_date": "2024-04-18",
+    "illegal_fact": "使用未经检疫合格的病死禽畜肉类原料",
+    "punishment_type": "红线",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "海底捞火锅城",
+    "punishment_date": "2025-08-05",
+    "illegal_fact": "超范围使用食品添加剂且未建立进货查验记录",
+    "punishment_type": "普通",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "老边饺子馆",
+    "punishment_date": "2023-01-30",
+    "illegal_fact": "安排未取得健康证明人员从事直接入口食品加工",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "欢乐时光KTV",
+    "punishment_date": "2024-12-10",
+    "illegal_fact": "未经许可从事餐饮服务且使用过期酒水原料",
+    "punishment_type": "红线",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "味千拉面店",
+    "punishment_date": "2024-02-14",
+    "illegal_fact": "虚假宣传菜品用料，宣称'进口和牛'实为国产牛肉",
+    "punishment_type": "严重",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "迷雾剧场剧本杀",
+    "punishment_date": "2025-03-28",
+    "illegal_fact": "价格欺诈，标价与实际收费不符，强制消费者购买套餐",
+    "punishment_type": "严重",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "辣子村川菜火锅",
+    "punishment_date": "2023-09-16",
+    "illegal_fact": "存在阴阳菜单，对本地和外地消费者收取不同价格",
+    "punishment_type": "严重",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "好乐迪量贩KTV",
+    "punishment_date": "2024-07-04",
+    "illegal_fact": "设置最低消费且隐形收取服务费未明示",
+    "punishment_type": "严重",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "CGV影城",
+    "punishment_date": "2024-11-19",
+    "illegal_fact": "虚假宣传观影套餐内容，强制消费酒水小食",
+    "punishment_type": "严重",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "关东大院东北家宴",
+    "punishment_date": "2025-05-22",
+    "illegal_fact": "利用店堂告示做出排除消费者权利的不公平规定",
+    "punishment_type": "严重",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "韩式烤肉店",
+    "punishment_date": "2023-06-08",
+    "illegal_fact": "虚假标价，结账时以'时价'为由多收费用",
+    "punishment_type": "严重",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "沉浸世界剧本杀",
+    "punishment_date": "2025-02-15",
+    "illegal_fact": "隐性收费项目未提前告知，强制消费者购买道具包",
+    "punishment_type": "严重",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "春饼大王东北菜",
+    "punishment_date": "2024-01-25",
+    "illegal_fact": "从业人员健康证过期未及时更新",
+    "punishment_type": "红线",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "樱花亭日本料理",
+    "punishment_date": "2023-04-12",
+    "illegal_fact": "厨房卫生条件不达标，三防设施不完善",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "K歌之王KTV",
+    "punishment_date": "2024-08-30",
+    "illegal_fact": "超范围经营预包装食品销售",
+    "punishment_type": "普通",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "麻辣诱惑川菜馆",
+    "punishment_date": "2025-04-10",
+    "illegal_fact": "未按规定对餐具进行清洗消毒",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "黑洞密室逃脱",
+    "punishment_date": "2023-10-05",
+    "illegal_fact": "经营场所消防通道堵塞未及时清理",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "李连贵熏肉大饼",
+    "punishment_date": "2024-05-18",
+    "illegal_fact": "食品原料进货查验记录不完整",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "诡秘空间密室逃脱",
+    "punishment_date": "2025-07-30",
+    "illegal_fact": "经营场所噪音扰民被多次投诉未整改",
+    "punishment_type": "普通",
+    "rectified": 0
+  },
+  {
+    "merchant_name": "关东菜馆东北菜",
+    "punishment_date": "2023-12-22",
+    "illegal_fact": "未按规定在经营场所悬挂食品经营许可证",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "老胖烧烤坊",
+    "punishment_date": "2023-05-10",
+    "illegal_fact": "使用超过保质期的食品原料制作菜品",
+    "punishment_type": "普通",
+    "rectified": 1
+  },
+  {
+    "merchant_name": "管记烧烤店",
+    "punishment_date": "2025-11-20",
+    "illegal_fact": "使用未经检验检疫的肉类且非法添加罂粟壳",
+    "punishment_type": "红线",
+    "rectified": 0
+  }
+]
